@@ -44,6 +44,11 @@ Claude Code·Codex 모두 **동일한 플러그인 흐름**이다:
 3. 목록에서 **multi-agent-starter** 를 Enter로 설치·활성화
 4. `멀티 에이전트 시스템 구성해줘` → flavor·대상 폴더를 묻고 생성
 
+### WIKIof 플러그인 (`wikiof`, Claude Code 전용)
+
+WIKIof 에 로그인해 내 워크스페이스와 공유받은 워크스페이스의 문서를 찾아 답하는 플러그인도 이 저장소에 있다.
+설치와 사용법은 [`plugins/wikiof/README.md`](./plugins/wikiof/README.md) 참조.
+
 ### ZIP (플러그인 없이 — 최소 기술)
 
 1. [Releases](https://github.com/netwaif/multi-agent-starter/releases)에서 `multi-agent-starter-<버전>.zip` 받아 압축 해제
@@ -115,9 +120,10 @@ MAT_ROOT=<생성된-폴더> mat
 
 ```
 multi-agent-starter/                 # 마켓플레이스 카탈로그 (루트)
-├── .claude-plugin/marketplace.json  # Claude Code 마켓 카탈로그 → plugins/multi-agent-starter
+├── .claude-plugin/marketplace.json  # Claude Code 마켓 카탈로그 → plugins/multi-agent-starter · plugins/wikiof
 ├── .agents/plugins/marketplace.json # Codex 마켓 카탈로그 → plugins/multi-agent-starter
 ├── plugins/
+│   ├── wikiof/                      # WIKIof 문서 검색 플러그인 (Claude Code 전용)
 │   └── multi-agent-starter/         # ← 플러그인 본체 (각 호스트가 설치하는 단위)
 │       ├── .claude-plugin/plugin.json
 │       ├── .codex-plugin/plugin.json

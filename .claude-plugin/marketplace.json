@@ -14,6 +14,15 @@
       "author": {
         "name": "netwaif"
       }
+    },
+    {
+      "name": "wikiof",
+      "description": "WIKIof 에 로그인해 내 워크스페이스와 공유받은 워크스페이스의 문서를 찾아 근거를 붙여 답한다",
+      "version": "3.6.0",
+      "source": "./plugins/wikiof",
+      "author": {
+        "name": "313DEVGRP"
+      }
     }
   ]
 }
