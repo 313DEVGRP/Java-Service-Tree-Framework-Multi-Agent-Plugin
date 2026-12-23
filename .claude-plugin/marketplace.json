@@ -1,9 +1,9 @@
 {
-  "name": "multi-agent-starter",
-  "description": "파일 기반 멀티에이전트 오케스트레이션 시스템 생성기 — Claude Code / Codex 양쪽에서 한 번에 구성",
+  "name": "313devgrp",
+  "description": "313DEVGRP 플러그인 모음 — WIKIof 문서 검색, 멀티에이전트 오케스트레이션 시스템 생성기",
   "owner": {
-    "name": "netwaif",
-    "email": "netwaif@users.noreply.github.com"
+    "name": "313DEVGRP",
+    "email": "mail@wikiof.com"
   },
   "plugins": [
     {
