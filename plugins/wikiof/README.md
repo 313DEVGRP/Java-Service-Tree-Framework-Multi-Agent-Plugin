@@ -8,7 +8,9 @@ WIKIof 플러그인을 쓰면 Claude Code 에서 내 WIKIof 문서를 찾아보�
 - Claude Code
 - Python 3.8 이상
 
-Python 이 있는지 확인하려면 터미널(Windows 는 PowerShell)에 아래를 입력합니다.
+Python 은 없어도 됩니다. 플러그인을 설치한 뒤 `/wikiof:hello` 를 입력하면 확인하고, 없으면 물어본 다음 설치하거나 설치 방법을 알려 줍니다.
+
+직접 확인하려면 터미널(Windows 는 PowerShell)에 아래를 입력합니다.
 
 ```
 python3 --version
@@ -27,12 +29,14 @@ Claude Code 에 아래 두 줄을 한 줄씩 입력합니다.
 
 ```
 /plugin marketplace add 313DEVGRP/Java-Service-Tree-Framework-Multi-Agent-Plugin
-/plugin install wikiof@multi-agent-starter
+/plugin install wikiof@313devgrp
 ```
 
 설치가 끝나면 Claude Code 를 다시 켭니다.
 
 ## 3. 로그인하기
+
+처음이라면 `/wikiof:hello` 를 입력하세요. 준비가 됐는지 확인하고 로그인부터 첫 질문까지 차례로 안내합니다. 직접 하려면 아래 순서대로 합니다.
 
 1. Claude Code 에 `/wikiof:login` 을 입력합니다.
 2. 명령을 실행해도 되는지 물으면 허용합니다.
