@@ -1,9 +1,33 @@
 ﻿# WIKIof 문서 검색
 
 - `<search.py>` 는 이 파일이 있는 폴더 기준 `../../../scripts/search.py` 다. 절대 경로로 바꿔 실행한다.
-- `python3` 이 실행되지 않으면 `python` 을 쓴다. Python 3.8 이상이 없으면 python.org/downloads 에서 설치하라고 알리고 멈춘다.
+- `python3` 이 실행되지 않으면 `python` 을 쓴다. 둘 다 3.8 이상이 아니면 아래 「Python 설치」를 한다.
 - 인터넷과 `~/.config/wikiof/auth.json` 을 쓰므로 처음부터 샌드박스 밖 실행을 요청한다.
 - 비밀번호나 토큰을 대화에 적어 달라고 하지 않는다.
+
+## Python 설치
+
+Python 3.8 이상이 없을 때만 한다. Windows 는 `winget --version`, Mac 은 `brew --version` 으로 설치 도구가 있는지 본다.
+
+설치 도구가 있으면 `request_user_input_async` 도구로 "Python 이 필요합니다. 설치할까요?"를 묻는다. 선택지는 "설치"와 "직접 설치하기"다. 그 도구가 없으면 번호로 답하게 한다. "설치"를 고른 때만 맞는 명령을 샌드박스 밖에서 실행하고 10분까지 기다린다.
+
+Windows:
+
+```powershell
+winget install --exact --id Python.Python.3.13 --scope user --silent --accept-package-agreements --accept-source-agreements
+```
+
+Mac:
+
+```bash
+brew install python
+```
+
+- 설치되면 "Codex 를 끄고 새 터미널에서 다시 켠 뒤 「WIKIof 에 로그인해줘」라고 말해 주세요."라고 알리고 멈춘다.
+- 설치 도구가 없거나, "직접 설치하기"를 고르거나, 설치에 실패하면 아래를 알리고 멈춘다. 관리자 비밀번호가 필요한 명령은 대신 실행하지 않는다.
+  - Windows: python.org/downloads 에서 받아 설치한다. 설치 첫 화면에서 "Add python.exe to PATH"를 켠다.
+  - Mac: python.org/downloads 에서 받아 설치하고, 응용 프로그램의 Python 폴더에서 `Install Certificates.command` 를 실행한다.
+  - Linux: `sudo apt install python3` 처럼 배포판에 맞는 명령을 터미널에서 직접 실행한다.
 
 ## 로그인
 
