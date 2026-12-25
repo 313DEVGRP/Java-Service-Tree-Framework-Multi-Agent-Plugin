@@ -128,11 +128,12 @@ def load_token(url):
     return token
 
 
-def login(url):
+def login(url, client=None):
     state = secrets.token_urlsafe(32)
     verifier = secrets.token_urlsafe(48)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode("ascii")).digest()).decode("ascii").rstrip("=")
     got = {}
+    extra = {"client": client} if client else {}
 
     def exchange(code):
         r = call("로그인", url + TOKEN_API, {"code": code, "code_verifier": verifier})
@@ -165,7 +166,7 @@ def login(url):
                 got["error"] = Fail(EXIT_LOGIN, "연결을 거부해 로그인하지 않았습니다. 다시 연결하려면 /wikiof:login 을 실행하세요.")
             got["finished"] = True
             self.send_response(302)
-            self.send_header("Location", url + RESULT_PAGE + "?status=" + status)
+            self.send_header("Location", url + RESULT_PAGE + "?" + urllib.parse.urlencode({"status": status, **extra}))
             self.send_header("Content-Length", "0")
             self.send_header("Referrer-Policy", "no-referrer")
             self.end_headers()
@@ -175,7 +176,7 @@ def login(url):
 
     server = HTTPServer(("127.0.0.1", 0), Callback)
     try:
-        address = url + LOGIN_API + "?" + urllib.parse.urlencode({"port": server.server_address[1], "state": state, "code_challenge": challenge})
+        address = url + LOGIN_API + "?" + urllib.parse.urlencode({"port": server.server_address[1], "state": state, "code_challenge": challenge, **extra})
         print("브라우저에서 WIKIof 로그인을 마치세요. 창이 열리지 않으면 이 주소를 여세요:\n" + address, flush=True)
         webbrowser.open(address)
         server.timeout = 1
@@ -275,7 +276,7 @@ def run(args):
         return
     url = base_url()
     if args.login:
-        login(url)
+        login(url, args.client)
         print_workspaces(workspaces(url, load_token(url)))
         return
     if args.workspaces:
@@ -329,6 +330,7 @@ def main(argv=None):
     ap.add_argument("--max-chars", type=int, default=600, help="조각 본문을 이 글자 수에서 자른다(0 = 자르지 않음)")
     ap.add_argument("--phrase", help="받은 조각 중 본문에 이 구가 그대로 든 것만(ID · 고유 이름 찾기)")
     ap.add_argument("--json", action="store_true", help="JSON 으로 출력")
+    ap.add_argument("--client", choices=["claude-code", "codex"], help="로그인 화면에 보일 도구")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--login", action="store_true", help="브라우저로 로그인")
     mode.add_argument("--logout", action="store_true", help="이 PC 의 로그인 정보 삭제")

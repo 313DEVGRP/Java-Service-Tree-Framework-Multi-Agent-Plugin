@@ -7,10 +7,10 @@ allowed-tools:
   - Skill(wikiof:check *)
   - Read
   - AskUserQuestion
-  - Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login)
-  - Bash(python "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login)
-  - PowerShell(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login)
-  - PowerShell(python "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login)
+  - Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login --client claude-code)
+  - Bash(python "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login --client claude-code)
+  - PowerShell(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login --client claude-code)
+  - PowerShell(python "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login --client claude-code)
 ---
 
 # WIKIof 시작 안내
@@ -23,7 +23,7 @@ allowed-tools:
    - `로그인 필요`: 3번으로 간다.
    - `Python 없음`: 「Python 설치」로 간다.
    - `막힘`: 「막혔을 때」 2번으로 간다.
-3. 로그인한다. "브라우저가 열리면 WIKIof 에 로그인하고 [허용]을 눌러 주세요. 열리지 않으면 화면에 나온 주소를 직접 여세요."라고 먼저 알린 뒤 `${CLAUDE_PLUGIN_ROOT}/skills/login/SKILL.md` 를 Read 로 읽고 그 1~2번을 따른다. Python 은 2번에서 받은 이름을 쓴다. 실패하면 「막혔을 때」로 간다.
+3. 로그인한다. "브라우저가 열리면 WIKIof 에 로그인하고 [허용]을 눌러 주세요. 열리지 않으면 화면에 나온 주소를 직접 여세요."라고 먼저 알린 뒤 `${CLAUDE_PLUGIN_ROOT}/claude/skills/login/SKILL.md` 를 Read 로 읽고 그 1~2번을 따른다. Python 은 2번에서 받은 이름을 쓴다. 실패하면 「막혔을 때」로 간다.
 4. 나온 목록으로 같은 파일의 3번대로 워크스페이스를 고르게 한다. 고른 ID 를 이 대화에서 계속 쓴다.
 5. 끝났다고 알리고 바로 해볼 질문을 세 개만 보여 준다. 다른 기능은 늘어놓지 않는다.
    - WIKIof 에서 ○○ 찾아줘

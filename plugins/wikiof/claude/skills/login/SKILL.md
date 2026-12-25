@@ -6,10 +6,10 @@ allowed-tools:
   - Skill(wikiof:check)
   - Skill(wikiof:check *)
   - AskUserQuestion
-  - Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login)
-  - Bash(python "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login)
-  - PowerShell(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login)
-  - PowerShell(python "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login)
+  - Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login --client claude-code)
+  - Bash(python "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login --client claude-code)
+  - PowerShell(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login --client claude-code)
+  - PowerShell(python "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login --client claude-code)
 ---
 
 # WIKIof 로그인
@@ -17,7 +17,7 @@ allowed-tools:
 1. Bash 도구로 실행한다. Bash 도구가 없으면 같은 명령을 PowerShell 도구로 실행한다. `python3` 이 실행되지 않으면 `python` 을 쓴다. timeout 은 300000 으로 주고, 백그라운드로 돌리지 않는다.
 
    ```bash
-   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login
+   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/search.py" --login --client claude-code
    ```
 
 2. 브라우저가 열리면 사용자가 WIKIof 에 로그인하고 연결 화면에서 [허용]을 누른다. 비밀번호나 토큰을 대화에 적어 달라고 하지 않는다.
