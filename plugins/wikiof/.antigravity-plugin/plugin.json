@@ -1,0 +1,11 @@
+{
+  "name": "wikiof",
+  "version": "3.6.0",
+  "description": "WIKIof 에 로그인해 내 워크스페이스와 공유받은 워크스페이스의 문서를 찾아 근거를 붙여 답하게 하는 플러그인",
+  "author": {
+    "name": "313DEVGRP"
+  },
+  "skills": [
+    "./agy/skills"
+  ]
+}

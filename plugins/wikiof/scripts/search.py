@@ -330,7 +330,7 @@ def main(argv=None):
     ap.add_argument("--max-chars", type=int, default=600, help="조각 본문을 이 글자 수에서 자른다(0 = 자르지 않음)")
     ap.add_argument("--phrase", help="받은 조각 중 본문에 이 구가 그대로 든 것만(ID · 고유 이름 찾기)")
     ap.add_argument("--json", action="store_true", help="JSON 으로 출력")
-    ap.add_argument("--client", choices=["claude-code", "codex"], help="로그인 화면에 보일 도구")
+    ap.add_argument("--client", choices=["claude-code", "codex", "agy"], help="로그인 화면에 보일 도구")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--login", action="store_true", help="브라우저로 로그인")
     mode.add_argument("--logout", action="store_true", help="이 PC 의 로그인 정보 삭제")

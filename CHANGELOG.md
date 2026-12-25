@@ -8,7 +8,7 @@
 ## [Unreleased]
 
 ### Added
-- **`wikiof` 플러그인** — WIKIof 로그인, 워크스페이스 선택, 문서 벡터 검색(`plugins/wikiof/`, Claude Code · Codex).
+- **`wikiof` 플러그인** — WIKIof 로그인, 워크스페이스 선택, 문서 벡터 검색(`plugins/wikiof/`, Claude Code · Codex · Antigravity).
   카탈로그의 버전 일관 검사(R2)에 맞춰 버전은 `multi-agent-starter` 와 같이 올린다.
 
 ## [3.6.0] - 2026-09-06

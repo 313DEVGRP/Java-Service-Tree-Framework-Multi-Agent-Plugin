@@ -68,10 +68,20 @@ codex plugin add wikiof@313devgrp
 ```
 
 1. Codex 에 "WIKIof 에 로그인해줘"라고 말합니다. 명령을 실행해도 되는지 물으면 허용합니다.
-2. 브라우저에서 로그인하고 [허용]을 누릅니다. 화면에 「Claude Code」라고 나와도 괜찮습니다.
+2. 브라우저에서 로그인하고 [허용]을 누릅니다.
 3. 볼 워크스페이스를 고르고 "WIKIof 에서 휴가 규정 찾아줘"처럼 물어봅니다.
 
-로그인 정보는 Claude Code 와 같이 씁니다. 한쪽에서 로그아웃하면 둘 다 로그아웃됩니다.
+## Gemini(Antigravity CLI)에서 쓰기
+
+터미널에 아래 한 줄을 입력한 뒤 `agy` 를 새로 시작합니다.
+
+```
+agy plugin install https://github.com/313DEVGRP/Java-Service-Tree-Framework-Multi-Agent-Plugin
+```
+
+"WIKIof 에 로그인해줘"라고 말한 뒤 Codex 와 같은 순서로 쓰면 됩니다.
+
+로그인 정보는 Claude Code · Codex · Antigravity 가 같이 씁니다. 한쪽에서 로그아웃하면 모두 로그아웃됩니다.
 
 ## 5. 알아두기
 
